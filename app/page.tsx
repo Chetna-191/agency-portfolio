@@ -1,65 +1,210 @@
-import Image from "next/image";
+"use client";
+import Particles from "@/components/Particles";
+import Marquee from "@/components/Marquee";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import ProjectCard from "@/components/ProjectCard";
+import ServiceCard from "@/components/ServiceCard";
+import projects from "../data/projects";
+import services from "../data/services";
+
+const featuredProjects = projects.filter((p) => p.featured);
+const featuredServices = services.slice(0, 3);
 
 export default function Home() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+    <main className="bg-black min-h-screen">
+      <Navbar />
+
+      {/* Hero Section */}
+      <section className="relative min-h-screen flex flex-col justify-center px-8 pt-24 max-w-6xl mx-auto">
+        <Particles />
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+        >
+          <span className="text-blue-500 text-sm tracking-widest uppercase mb-6 block">
+            ✦ Creative Digital Agency
+          </span>
+        </motion.div>
+
+        <motion.h1
+          initial={{ opacity: 0, y: 60 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+          className="text-white text-6xl md:text-8xl font-black tracking-tighter leading-none mb-8"
+        >
+          We Build
+          <br />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
+            Bold Digital
+          </span>
+          <br />
+          Experiences.
+        </motion.h1>
+
+        <motion.p
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          className="text-white/50 text-lg max-w-xl mb-12 leading-relaxed"
+        >
+          We are a creative agency crafting unforgettable brands, websites,
+          and digital products for forward-thinking companies.
+        </motion.p>
+
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="flex gap-4 flex-wrap"
+        >
+          <Link href="/work">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="bg-blue-500 hover:bg-blue-400 text-white px-8 py-4 rounded-full text-sm tracking-widest uppercase font-bold transition-colors duration-200"
             >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
+              View Our Work
+            </motion.button>
+          </Link>
+          <Link href="/contact">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="border border-white/20 hover:border-white/50 text-white px-8 py-4 rounded-full text-sm tracking-widest uppercase transition-colors duration-200"
             >
-              Learning
-            </a>{" "}
-            center.
+              Get In Touch
+            </motion.button>
+          </Link>
+        </motion.div>
+
+        {/* Scroll indicator */}
+        <motion.div
+          animate={{ y: [0, 10, 0] }}
+          transition={{ duration: 2, repeat: Infinity }}
+          className="mt-24 text-white/20 text-xs tracking-widest uppercase"
+        >
+          ↓ Scroll
+        </motion.div>
+      </section>
+      <Marquee />
+
+      {/* Featured Work */}
+      <section className="px-8 py-24 max-w-6xl mx-auto">
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.7 }}
+          className="flex justify-between items-end mb-12"
+        >
+          <div>
+            <span className="text-blue-500 text-xs tracking-widest uppercase mb-3 block">
+              ✦ Featured Work
+            </span>
+            <h2 className="text-white text-4xl font-black tracking-tight">
+              Selected Projects
+            </h2>
+          </div>
+          <Link href="/work">
+            <span className="text-white/40 hover:text-white text-sm tracking-widest uppercase transition-colors duration-200 cursor-pointer">
+              View All →
+            </span>
+          </Link>
+        </motion.div>
+
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {featuredProjects.map((project, i) => (
+            <motion.div
+              key={project.id}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, delay: i * 0.15 }}
+            >
+              <ProjectCard project={project} />
+            </motion.div>
+          ))}
+        </div>
+      </section>
+
+      {/* Services Strip */}
+      <section className="px-8 py-24 bg-white/[0.02] border-y border-white/5">
+        <div className="max-w-6xl mx-auto">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.7 }}
+            className="text-center mb-14"
+          >
+            <span className="text-blue-500 text-xs tracking-widest uppercase mb-3 block">
+              ✦ What We Do
+            </span>
+            <h2 className="text-white text-4xl font-black tracking-tight">
+              Our Services
+            </h2>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {featuredServices.map((service, i) => (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, delay: i * 0.15 }}
+              >
+                <ServiceCard service={service} />
+              </motion.div>
+            ))}
+          </div>
+
+          <div className="text-center mt-10">
+            <Link href="/services">
+              <span className="text-white/40 hover:text-white text-sm tracking-widest uppercase transition-colors duration-200 cursor-pointer">
+                All Services →
+              </span>
+            </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* CTA Section */}
+      <section className="px-8 py-32 max-w-6xl mx-auto text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8 }}
+        >
+          <h2 className="text-white text-5xl md:text-7xl font-black tracking-tighter mb-6">
+            Ready to build
+            <br />
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
+              something great?
+            </span>
+          </h2>
+          <p className="text-white/40 text-lg mb-10 max-w-md mx-auto">
+            Let's collaborate and create something your audience will never forget.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+          <Link href="/contact">
+            <motion.button
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.97 }}
+              className="bg-white text-black px-10 py-4 rounded-full text-sm tracking-widest uppercase font-black transition-all duration-200 hover:bg-blue-400 hover:text-white"
+            >
+              Start a Project
+            </motion.button>
+          </Link>
+        </motion.div>
+      </section>
+
+      <Footer />
+    </main>
   );
 }
