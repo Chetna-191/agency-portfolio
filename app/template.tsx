@@ -2,6 +2,9 @@
 import { motion } from "framer-motion";
 import ScrollProgress from "@/components/ScrollProgress";
 import CursorGlow from "@/components/CursorGlow";
+import BackToTop from "@/components/BackToTop";
+import CursorTrail from "@/components/CursorTrail";
+import VisitorCounter from "@/components/VisitorCounter";
 
 export default function Template({ children }: { children: React.ReactNode }) {
   return (
@@ -13,6 +16,9 @@ export default function Template({ children }: { children: React.ReactNode }) {
     >
       <ScrollProgress />
       <CursorGlow />
+      <CursorTrail />
+      <BackToTop />
+      <VisitorCounter />
       {children}
     </motion.div>
   );

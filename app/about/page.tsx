@@ -1,4 +1,5 @@
 "use client";
+import CounterNumber from "@/components/CounterNumber";
 import { motion } from "framer-motion";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -67,21 +68,19 @@ export default function About() {
             className="grid grid-cols-2 gap-4"
           >
             {[
-              { label: "Founded", value: "2021" },
-              { label: "Location", value: "Chennai" },
-              { label: "Projects", value: "50+" },
-              { label: "Clients", value: "30+" },
-            ].map((item) => (
+              { label: "Founded", value: 2021, suffix: "" },
+              { label: "Projects", value: 50, suffix: "+" },
+              { label: "Clients", value: 30, suffix: "+" },
+              { label: "Awards", value: 12, suffix: "+" },
+            ].map((item, i) => (
               <div
-                key={item.label}
+                key={i}
                 className="p-6 rounded-2xl bg-white/5 border border-white/10"
               >
                 <p className="text-white/30 text-xs tracking-widest uppercase mb-2">
                   {item.label}
                 </p>
-                <p className="text-white text-3xl font-black tracking-tight">
-                  {item.value}
-                </p>
+                <CounterNumber target={item.value} suffix={item.suffix} />
               </div>
             ))}
           </motion.div>

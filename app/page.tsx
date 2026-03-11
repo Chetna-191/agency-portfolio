@@ -1,6 +1,7 @@
 "use client";
 import Particles from "@/components/Particles";
 import Marquee from "@/components/Marquee";
+import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
@@ -9,7 +10,37 @@ import ProjectCard from "@/components/ProjectCard";
 import ServiceCard from "@/components/ServiceCard";
 import projects from "../data/projects";
 import services from "../data/services";
+function TypewriterText() {
+  const words = ["Bold Digital", "Creative", "Stunning", "Powerful", "Unique"];
+  const [index, setIndex] = useState(0);
+  const [displayed, setDisplayed] = useState("");
+  const [deleting, setDeleting] = useState(false);
 
+  useEffect(() => {
+    const current = words[index];
+    let timeout: ReturnType<typeof setTimeout>;
+
+    if (!deleting && displayed.length < current.length) {
+      timeout = setTimeout(() => setDisplayed(current.slice(0, displayed.length + 1)), 100);
+    } else if (!deleting && displayed.length === current.length) {
+      timeout = setTimeout(() => setDeleting(true), 1500);
+    } else if (deleting && displayed.length > 0) {
+      timeout = setTimeout(() => setDisplayed(displayed.slice(0, -1)), 60);
+    } else if (deleting && displayed.length === 0) {
+      setDeleting(false);
+      setIndex((prev) => (prev + 1) % words.length);
+    }
+
+    return () => clearTimeout(timeout);
+  }, [displayed, deleting, index]);
+
+  return (
+    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
+      {displayed}
+      <span className="animate-pulse text-blue-500">|</span>
+    </span>
+  );
+}
 const featuredProjects = projects.filter((p) => p.featured);
 const featuredServices = services.slice(0, 3);
 
@@ -19,6 +50,7 @@ export default function Home() {
       <Navbar />
 
       {/* Hero Section */}
+      
       <section className="relative min-h-screen flex flex-col justify-center px-8 pt-24 max-w-6xl mx-auto">
         <Particles />
         <motion.div
@@ -32,19 +64,17 @@ export default function Home() {
         </motion.div>
 
         <motion.h1
-          initial={{ opacity: 0, y: 60 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
-          className="text-white text-6xl md:text-8xl font-black tracking-tighter leading-none mb-8"
-        >
-          We Build
-          <br />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-500 to-purple-500">
-            Bold Digital
-          </span>
-          <br />
-          Experiences.
-        </motion.h1>
+  initial={{ opacity: 0, y: 60 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ duration: 0.9, delay: 0.2, ease: "easeOut" }}
+  className="text-white text-6xl md:text-8xl font-black tracking-tighter leading-none mb-8"
+>
+  We Build
+  <br />
+  <TypewriterText />
+  <br />
+  Experiences.
+</motion.h1>
 
         <motion.p
           initial={{ opacity: 0, y: 30 }}

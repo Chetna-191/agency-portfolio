@@ -1,4 +1,5 @@
 "use client";
+import confetti from "canvas-confetti";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Navbar from "@/components/Navbar";
@@ -30,6 +31,12 @@ export default function Contact() {
       return;
     }
     setSubmitted(true);
+    confetti({
+      particleCount: 200,
+      spread: 120,
+      origin: { y: 0.6 },
+      colors: ["#3b82f6", "#a855f7", "#ffffff", "#60a5fa"],
+    });
   };
 
   return (

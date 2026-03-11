@@ -15,6 +15,7 @@ const navLinks = [
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
@@ -50,6 +51,8 @@ export default function Navbar() {
           </li>
         ))}
       </ul>
+
+      
 
       {/* Hamburger */}
       <button
